@@ -13,7 +13,7 @@
  *   fetchBets() → apiService.getPublicBets() → setBets() → filteredBets (useMemo) → BetCard grid
  */
 import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import BetCard from '../components/BetCard'
 import BetDetailModal from '../components/BetDetailModal'
 import ChallengeOverlay from '../components/ChallengeOverlay'
@@ -228,7 +228,7 @@ export default function HomePage() {
               {user ? (
                 <>
                   {/* Logged in: show avatar, username, points, notification bell, and logout */}
-                  <a href={`/profile/${user.username}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                  <Link to={`/profile/${user.username}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                     <img
                       src={getAvatarUrl(user.username)}
                       alt={user.username}
@@ -239,7 +239,7 @@ export default function HomePage() {
                       <p className="font-semibold text-gray-800">{user.username}</p>
                       <p className="text-xs text-competitive-dark font-semibold">{user.points} points</p>
                     </div>
-                  </a>
+                  </Link>
                   {/* Tribunal / disputes */}
                   <button
                     onClick={() => navigate('/disputes')}
@@ -280,18 +280,18 @@ export default function HomePage() {
                     <p className="text-sm text-gray-500">Browse bets freely</p>
                     <p className="text-xs text-gray-400">Sign in to challenge</p>
                   </div>
-                  <a
-                    href="/login"
+                  <Link
+                    to="/login"
                     className="px-4 py-2 bg-gradient-to-r from-competitive-dark to-competitive-DEFAULT text-white rounded-lg font-semibold hover:from-competitive-DEFAULT hover:to-competitive-light transition-all shadow-md"
                   >
                     Sign In
-                  </a>
-                  <a
-                    href="/signup"
+                  </Link>
+                  <Link
+                    to="/signup"
                     className="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
                   >
                     Sign Up
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>

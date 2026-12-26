@@ -8,7 +8,7 @@
  * Redirects to login if not authenticated.
  */
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { apiService } from '../services/api'
 import { Notification } from '../types'
@@ -104,13 +104,13 @@ export default function NotificationsPage() {
                                 Mark all as read
                             </button>
                         )}
-                        <a href={`/profile/${user.username}`} className="hover:opacity-80 transition-opacity">
+                        <Link to={`/profile/${user.username}`} className="hover:opacity-80 transition-opacity">
                             <img
                                 src={getAvatarUrl(user.username)}
                                 alt={user.username}
                                 className="w-9 h-9 rounded-full border-2 border-competitive-light"
                             />
-                        </a>
+                        </Link>
                     </div>
                 </div>
 

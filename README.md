@@ -9,7 +9,7 @@
 
 Points are virtual and have no monetary value — this is a motivation game, not a betting or money app.
 
-**Try it:** [project-bay-amber.vercel.app](https://project-bay-amber.vercel.app/) (free hosting, so the first load can take about a minute)
+**Try it:** [vishnugandarapu.in/project-bay](https://www.vishnugandarapu.in/project-bay/) (free hosting, so the first load can take about a minute)
 
 ## Demo v1
 

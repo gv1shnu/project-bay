@@ -22,7 +22,7 @@ function App() {
   return (
     // AuthProvider makes user state available to all child components
     <AuthProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <Routes>
           {/* Public auth pages */}
           <Route path="/login" element={<LoginPage />} />
