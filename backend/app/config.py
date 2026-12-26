@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     
     # --- LLM ---
     GROQ_API_KEY: str                         # Required for LangGraph Groq API calls
+    GROQ_MODEL: str = "openai/gpt-oss-120b"   # Groq retires models often; override here instead of editing code
 
     # --- Demo data ---
     SEED_DEMO_DATA: bool = True               # Seed an empty DB on startup and refresh expired demo bets. Set False in production.

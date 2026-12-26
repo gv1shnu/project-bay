@@ -1,15 +1,15 @@
-# Project BAY
+# Commitment Challenge
 
 ![Python](https://img.shields.io/badge/python-3.12+-blue.svg)
 ![React](https://img.shields.io/badge/react-18.2-61DAFB.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688.svg)
 ![Postgres](https://img.shields.io/badge/postgres-16-336791.svg)
 
-**Project BAY** is a social challenge platform where users stake personal commitments against friends using a virtual points system. Prove your discipline, challenge your friends, and track your wins.
+**Commitment Challenge** (called Bay in the app) is a social platform where users stake personal commitments against friends using a virtual points system. Prove your discipline, challenge your friends, and track your wins.
 
 Points are virtual and have no monetary value — this is a motivation game, not a betting or money app.
 
-Current Status: MVP.
+**Try it:** [project-bay-amber.vercel.app](https://project-bay-amber.vercel.app/) (free hosting, so the first load can take about a minute)
 
 ## Demo v1
 
@@ -78,37 +78,27 @@ Auth:     JWT (OAuth2 password flow)
    cd project-bay
    ```
 
-2. **Backend**
+2. **Backend** (Mac/Linux)
    ```bash
    cd backend
-   python -m venv venv
-   venv\Scripts\activate            # Windows
-   source venv/bin/activate       # Mac/Linux
-
-   pip install -r requirements.txt        (production)
-   pip install -r requirements-dev.txt    (local)
-
-   docker-compose up -d
+   python3.12 -m venv venv
+   source venv/bin/activate          # Windows: venv\Scripts\activate
+   pip install -r requirements-dev.txt -r requirements.txt
+   cp .env.example .env              # then fill in the values
+   docker compose up -d
+   uvicorn app.main:app --reload
    ```
+   A [Groq API key](https://console.groq.com/keys) is needed only for the AI check on new bets. Without a valid one, the app runs but new bets are not checked.
 
-3. **Frontend**
+3. **Frontend** (in a second terminal, from the repository root)
    ```bash
-   cd frontend && npm install
+   cd frontend
+   cp .env.example .env
+   npm install
+   npm run dev
    ```
 
-### Running the Application
-
-1. Start the backend server:
-   ```bash
-   gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app    (production)
-   uvicorn app.main:app --reload                               (local)
-   ```
-
-2. Start the frontend (in a separate terminal):
-   ```bash
-   npm run build    (production)
-   npm run dev      (local)
-   ```
+Run the tests with `python -m pytest` inside `backend/`. For production, use `gunicorn -k uvicorn.workers.UvicornWorker -w 4 app.main:app`, set your own `SECRET_KEY` and `ADMIN_PASSPHRASE`, and build the frontend with `npm run build`.
 
 ### Demo data
 
@@ -129,14 +119,6 @@ python -m app.seed --reset    # wipe everything, then reseed
 Set `SEED_DEMO_DATA=false` to disable auto-seeding (recommended in production).
 
 ---
-
-## Contributing
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
 
 ## License
 

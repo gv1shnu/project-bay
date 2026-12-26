@@ -36,7 +36,7 @@ def get_llm():
     if _llm is None:
         _llm = ChatGroq(
             api_key=settings.GROQ_API_KEY,
-            model_name="llama-3.3-70b-versatile",
+            model_name=settings.GROQ_MODEL,
             temperature=0.0,
         ).bind(response_format={"type": "json_object"})
     return _llm
