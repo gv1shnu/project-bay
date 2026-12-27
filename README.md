@@ -1,11 +1,11 @@
-# Commitment Challenge
+# Project BAY
 
 ![Python](https://img.shields.io/badge/python-3.12+-blue.svg)
 ![React](https://img.shields.io/badge/react-18.2-61DAFB.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688.svg)
 ![Postgres](https://img.shields.io/badge/postgres-16-336791.svg)
 
-**Commitment Challenge** (called Bay in the app) is a social platform where users stake personal commitments against friends using a virtual points system. Prove your discipline, challenge your friends, and track your wins.
+**Project BAY** (called Bay in the app) is a social platform where users stake personal commitments against friends using a virtual points system. Prove your discipline, challenge your friends, and track your wins.
 
 Points are virtual and have no monetary value — this is a motivation game, not a betting or money app.
 
